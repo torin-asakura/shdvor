@@ -8,23 +8,18 @@ import { useEffect } from 'react'
 import NextError     from 'next/error'
 import React         from 'react'
 
-interface ReportingProps {
-  component: 'site' | 'blog'
-  dsn?: string
-  environment?: string
-  release?: string
-}
-
-export const ErrorReporting = ({ component, dsn, environment, release }: ReportingProps) => {
-  useEffect(() => {
-    if (!dsn || Sentry.getClient()) return
-
+const initializeReporting = async () => {
+  if (Sentry.getClient()) return
+  const response = await fetch('/api/error-reporting', { cache: 'no-store' })
+  if (!response.ok) return
+  const config = await response.json()
+  if (config.dsn && !Sentry.getClient()) {
     Sentry.init({
-      dsn,
-      environment,
-      release,
+      dsn: config.dsn,
+      environment: config.environment,
+      release: config.release,
       sendDefaultPii: false,
-      initialScope: { tags: { component } },
+      initialScope: config.initialScope,
       beforeSend(event) {
         delete event.user
         delete event.request
@@ -33,7 +28,13 @@ export const ErrorReporting = ({ component, dsn, environment, release }: Reporti
         return event
       },
     })
-  }, [component, dsn, environment, release])
+  }
+}
+
+export const ErrorReporting = () => {
+  useEffect(() => {
+    void initializeReporting().catch(() => undefined)
+  }, [])
 
   return null
 }
@@ -42,24 +43,8 @@ export const GlobalError = ({ error }: { error: Error & { digest?: string } }) =
   useEffect(() => {
     let active = true
     const report = async () => {
-      if (!Sentry.getClient()) {
-        const response = await fetch('/api/error-reporting', { cache: 'no-store' })
-        if (!response.ok) return
-        const config = await response.json()
-        if (!config.dsn || !active) return
-        Sentry.init({
-          ...config,
-          sendDefaultPii: false,
-          beforeSend(event) {
-            delete event.user
-            delete event.request
-            delete event.breadcrumbs
-            delete event.extra
-            return event
-          },
-        })
-      }
-      if (active) Sentry.captureException(error)
+      await initializeReporting()
+      if (active && Sentry.getClient()) Sentry.captureException(error)
     }
     void report().catch(() => undefined)
     return () => {

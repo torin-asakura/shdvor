@@ -10,12 +10,7 @@ import messages                         from '../../locales/ru.json'
 
 const RootLayout: FC<PropsWithChildren> = ({ children }) => (
   <BaseRootLayout messages={messages}>
-    <ErrorReporting
-      component='blog'
-      dsn={process.env.SENTRY_DSN}
-      environment={process.env.SENTRY_ENVIRONMENT}
-      release={process.env.SENTRY_RELEASE}
-    />
+    <ErrorReporting />
     {children}
   </BaseRootLayout>
 )
