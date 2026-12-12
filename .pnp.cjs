@@ -13243,7 +13243,6 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.2"],\
           ["@globals/data", "virtual:0b551479c51494036c55129252d978739bae752e4f84800656ea534a0d040ff10507bfd9964f3561d948fd832047e6ca28b31f79d9b16e4b33ffa156830baeaf#workspace:globals/data"],\
           ["@nestjs/common", "virtual:1112baf6a94061c161a1d75f95bd253ae4dc50b4fc8b3fe0c694fc33381c23e47f7a433fa76bf1d1e250243ba3818001748adad2228f423360304fee0732a621#npm:10.4.2"],\
-          ["@sentry/node", "npm:7.118.0"],\
           ["@types/atls__logger", null],\
           ["@types/nestjs__common", null],\
           ["@types/node-cron", "npm:3.0.11"],\
@@ -13272,7 +13271,6 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.2"],\
           ["@globals/data", "virtual:0b551479c51494036c55129252d978739bae752e4f84800656ea534a0d040ff10507bfd9964f3561d948fd832047e6ca28b31f79d9b16e4b33ffa156830baeaf#workspace:globals/data"],\
           ["@nestjs/common", "virtual:1112baf6a94061c161a1d75f95bd253ae4dc50b4fc8b3fe0c694fc33381c23e47f7a433fa76bf1d1e250243ba3818001748adad2228f423360304fee0732a621#npm:10.4.2"],\
-          ["@sentry/node", "npm:7.118.0"],\
           ["@types/node-cron", "npm:3.0.11"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.1"],\
@@ -13342,6 +13340,7 @@ const RAW_RUNTIME_STATE =
           ["@prices/fetcher-adapter-module", "virtual:2b8e84b0671354dd807883c4bda084e2209bbe2fb8bf76073788be441916d498b2ab79496b692002fe431d5397fd9f9ac07cf4859f1e9719e8e14e31e3cac8a1#workspace:prices/adapters/fetcher-adapter"],\
           ["@prices/prices-application-module", "virtual:3d2b935c6c43026ea35ab9183526de19eaa62dbc3e0f84aedd2c010ecb22fed670d88d4f23a8ffd813798d489162a20dfa5b5d6f59433f4d37a4d24e738ea848#workspace:prices/contexts/prices/application-module"],\
           ["@prices/storage-adapter-module", "virtual:2b8e84b0671354dd807883c4bda084e2209bbe2fb8bf76073788be441916d498b2ab79496b692002fe431d5397fd9f9ac07cf4859f1e9719e8e14e31e3cac8a1#workspace:prices/adapters/storage-adapter"],\
+          ["@sentry/node", "npm:7.118.0"],\
           ["@types/atls__logger", null],\
           ["@types/nestjs__common", null],\
           ["@types/nestjs__core", null],\
@@ -13377,6 +13376,7 @@ const RAW_RUNTIME_STATE =
           ["@prices/fetcher-adapter-module", "virtual:2b8e84b0671354dd807883c4bda084e2209bbe2fb8bf76073788be441916d498b2ab79496b692002fe431d5397fd9f9ac07cf4859f1e9719e8e14e31e3cac8a1#workspace:prices/adapters/fetcher-adapter"],\
           ["@prices/prices-application-module", "virtual:3d2b935c6c43026ea35ab9183526de19eaa62dbc3e0f84aedd2c010ecb22fed670d88d4f23a8ffd813798d489162a20dfa5b5d6f59433f4d37a4d24e738ea848#workspace:prices/contexts/prices/application-module"],\
           ["@prices/storage-adapter-module", "virtual:2b8e84b0671354dd807883c4bda084e2209bbe2fb8bf76073788be441916d498b2ab79496b692002fe431d5397fd9f9ac07cf4859f1e9719e8e14e31e3cac8a1#workspace:prices/adapters/storage-adapter"],\
+          ["@sentry/node", "npm:7.118.0"],\
           ["@types/node-cron", "npm:3.0.11"],\
           ["cron", "npm:3.1.7"],\
           ["reflect-metadata", "npm:0.2.2"],\
