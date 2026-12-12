@@ -40,7 +40,31 @@ export const ErrorReporting = ({ component, dsn, environment, release }: Reporti
 
 export const GlobalError = ({ error }: { error: Error & { digest?: string } }) => {
   useEffect(() => {
-    Sentry.captureException(error)
+    let active = true
+    const report = async () => {
+      if (!Sentry.getClient()) {
+        const response = await fetch('/api/error-reporting', { cache: 'no-store' })
+        if (!response.ok) return
+        const config = await response.json()
+        if (!config.dsn || !active) return
+        Sentry.init({
+          ...config,
+          sendDefaultPii: false,
+          beforeSend(event) {
+            delete event.user
+            delete event.request
+            delete event.breadcrumbs
+            delete event.extra
+            return event
+          },
+        })
+      }
+      if (active) Sentry.captureException(error)
+    }
+    void report().catch(() => undefined)
+    return () => {
+      active = false
+    }
   }, [error])
 
   return (
